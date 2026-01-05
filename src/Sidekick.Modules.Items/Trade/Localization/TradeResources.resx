@@ -118,57 +118,184 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Base_Percentile" xml:space="preserve">
-    <value>기본 백분위수</value>
+    <value>Base Percentile</value>
   </data>
   <data name="Corrupted" xml:space="preserve">
-    <value>타락된</value>
+    <value>Corrupted</value>
   </data>
   <data name="CountString" xml:space="preserve">
-    <value>{1} 중 {0}개의 아이템을 보여주는 중</value>
+    <value>Showing {0} out of {1} items</value>
+  </data>
+  <data name="Filters_Equals" xml:space="preserve">
+    <value>Equals</value>
   </data>
   <data name="Filters_Max" xml:space="preserve">
-    <value>최대</value>
+    <value>Max</value>
   </data>
   <data name="Filters_Min" xml:space="preserve">
-    <value>최소</value>
+    <value>Min</value>
   </data>
   <data name="ForceCategoryHint" xml:space="preserve">
-    <value>이 체크박스를 선택하면 선택된 접사와 관련된 결과에 등장합니다. 체크해제시 모든 접사가 등장합니다.</value>
+      <value>Selecting this checkbox will force this specific category in the results. Unchecking allows for all modifier categories in the results (explicit, fractured, etc.).</value>
   </data>
   <data name="Layout_Cards_Maximized" xml:space="preserve">
-    <value>상세 결과</value>
+    <value>Detailed results</value>
   </data>
   <data name="Layout_Cards_Minimized" xml:space="preserve">
-    <value>결과</value>
+    <value>Minimal details</value>
   </data>
   <data name="LoadMoreData" xml:space="preserve">
-    <value>더 많은 데이터 불러오기</value>
+    <value>Load More Data</value>
+  </data>
+  <data name="OpenQueryInWebsite" xml:space="preserve">
+    <value>This is the URL of the current query for the official website.
+Click the button to open in your browser.</value>
   </data>
   <data name="Requires" xml:space="preserve">
-    <value>요구사항</value>
+    <value>Requires</value>
   </data>
   <data name="Stock" xml:space="preserve">
-    <value>재고</value>
+    <value>Stock</value>
   </data>
   <data name="Trade" xml:space="preserve">
-    <value>거래</value>
+    <value>Trade</value>
   </data>
   <data name="Unidentified" xml:space="preserve">
-    <value>미확인</value>
+    <value>Unidentified</value>
   </data>
-  <data name="Item_Class" xml:space="preserve">
-    <value>아이템 유형</value>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Bulk_Search" xml:space="preserve">
+    <value>Bulk Search</value>
+  </data>
+  <data name="Links" xml:space="preserve">
+    <value>Links</value>
+  </data>
+  <data name="Last_Updated" xml:space="preserve">
+    <value>Last Updated</value>
+  </data>
+  <data name="Open_Website" xml:space="preserve">
+    <value>Open Website</value>
+  </data>
+  <data name="Any" xml:space="preserve">
+    <value>Any</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Default_Item_Class_Filter" xml:space="preserve">
+    <value>Default Item Type Filter</value>
+  </data>
+  <data name="Default_FilterType" xml:space="preserve">
+    <value>Default filter range type</value>
+  </data>
+  <data name="FilterType_Minimum" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="FilterType_Maximum" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <data name="FilterType_Equals" xml:space="preserve">
+    <value>Equals</value>
+  </data>
+  <data name="FilterType_Range" xml:space="preserve">
+    <value>Range</value>
+  </data>
+  <data name="Possible_Chance_Outcomes" xml:space="preserve">
+    <value>Possible Chance Outcomes</value>
   </data>
   <data name="Item_Trade_Settings" xml:space="preserve">
-    <value>아이템 거래 세팅</value>
+    <value>Item Trade Settings</value>
   </data>
   <data name="Bulk_Trade" xml:space="preserve">
-      <value>대량 교환 세팅</value>
+    <value>Bulk Trade</value>
+  </data>
+  <data name="Minimum_Stock_in_Bulk_Trade" xml:space="preserve">
+    <value>Minimum Stock in Bulk Trade</value>
+  </data>
+  <data name="Currency_of_Results" xml:space="preserve">
+    <value>Currency of Results</value>
+  </data>
+  <data name="Item_Listing_Age" xml:space="preserve">
+    <value>Item Listing Age</value>
   </data>
   <data name="Buyout_Price" xml:space="preserve">
-    <value>가격</value>
+    <value>Buyout Price</value>
+  </data>
+  <data name="Normalize_Values" xml:space="preserve">
+    <value>Normalize item values. Leave at 0% for exact values.</value>
+  </data>
+  <data name="Filter_Settings" xml:space="preserve">
+      <value>Filter Settings</value>
+  </data>
+  <data name="External_Tools_Settings" xml:space="preserve">
+      <value>External Tools</value>
+  </data>
+  <data name="Key_Open" xml:space="preserve">
+    <value>Open Item Overlay</value>
+  </data>
+  <data name="PriceCheck_Enable_All_Filters" xml:space="preserve">
+    <value>Pre-check all filters automatically</value>
+  </data>
+  <data name="PriceCheck_Enable_Filters_By_Regex" xml:space="preserve">
+    <value>Pre-check filters matching this regex</value>
   </data>
   <data name="PriceCheck_Prediction_Enable" xml:space="preserve">
-    <value>poeprices.info에서 가져온 가격 예측 보여주기 (PoE1)</value>
+    <value>Show price prediction from poeprices.info (PoE1 only)</value>
+  </data>
+  <data name="Item_Trade" xml:space="preserve">
+    <value>Item Trade</value>
+  </data>
+  <data name="Clear_Filters" xml:space="preserve">
+      <value>Clear Filters</value>
+  </data>
+  <data name="CurrencyExchange" xml:space="preserve">
+      <value>Currency Exchange</value>
+  </data>
+  <data name="TradeInstructions" xml:space="preserve">
+      <value>Start by selecting the properties and modifiers you want to compare your item with the trade listings. Then get your results by clicking the 'Search' button.</value>
+  </data>
+  <data name="NoResults" xml:space="preserve">
+      <value>No results found</value>
+  </data>
+  <data name="PriceCheck_FillDefault_Min" xml:space="preserve">
+      <value>Pre-fill a default minimum value</value>
+  </data>
+  <data name="PriceCheck_FillDefault_Max" xml:space="preserve">
+      <value>Pre-fill a default maximum value</value>
+  </data>
+  <data name="Tools" xml:space="preserve">
+      <value>Tools</value>
+  </data>
+  <data name="AutoSelect_Default" xml:space="preserve">
+      <value>Default</value>
+  </data>
+  <data name="AutoSelect_Any" xml:space="preserve">
+      <value>Any</value>
+  </data>
+  <data name="AutoSelect_Never" xml:space="preserve">
+      <value>Never</value>
+  </data>
+  <data name="AutoSelect_Always" xml:space="preserve">
+      <value>Always</value>
+  </data>
+  <data name="AutoSelect_Conditionally" xml:space="preserve">
+      <value>Conditionally</value>
+  </data>
+  <data name="AutoSelect_Description" xml:space="preserve">
+      <value>Update the default behaviour of the '{0}' trade filter.</value>
+  </data>
+  <data name="AutoSelect_Always_Description" xml:space="preserve">
+      <value>'{0}' filter will always be selected by default.</value>
+  </data>
+  <data name="AutoSelect_Never_Description" xml:space="preserve">
+      <value>'{0}' filter will never be selected by default.</value>
+  </data>
+  <data name="AutoSelect_Any_Description" xml:space="preserve">
+      <value>'{0}' filter will have a default value of 'Any'.</value>
   </data>
 </root>

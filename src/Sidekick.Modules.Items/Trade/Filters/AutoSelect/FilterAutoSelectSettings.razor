@@ -1,0 +1,161 @@
+@using Sidekick.Apis.Poe.Items
+@using Sidekick.Apis.Poe.Trade.Trade.Filters.AutoSelect
+@using Sidekick.Apis.Poe.Trade.Trade.Filters.Types
+@using Sidekick.Common.Settings
+@using Sidekick.Common.Ui.Localization
+@using Sidekick.Common.Ui.Modal
+@using Sidekick.Common.Ui.Tabs
+@using Sidekick.Modules.Items.Trade.Localization
+
+@if (string.IsNullOrEmpty(Filter.AutoSelectSettingKey) || AutoSelect == null)
+{
+    return;
+}
+
+<Modal>
+    <ActivatorContent>
+        <ButtonIcon AdditionalClasses="@ButtonClasses">
+            <Icon Svg="@UiIcons.Settings" Class="text-neutral-500"/>
+        </ButtonIcon>
+    </ActivatorContent>
+    <HeaderContent>
+        <Heading2>@Resources["Filter_Settings"]</Heading2>
+    </HeaderContent>
+    <ChildContent>
+        <TextBase>@Resources["AutoSelect_Description", Filter.Text]</TextBase>
+
+        <TabList Class="mt-2">
+            @ButtonContent(AutoSelectMode.Default, Resources["AutoSelect_Default"])
+            @if (Filter is TriStatePropertyFilter)
+            {
+                @ButtonContent(AutoSelectMode.Any, Resources["AutoSelect_Any"])
+            }
+            @ButtonContent(AutoSelectMode.Always, Resources["AutoSelect_Always"])
+            @ButtonContent(AutoSelectMode.Never, Resources["AutoSelect_Never"])
+            @ButtonContent(AutoSelectMode.Conditionally, Resources["AutoSelect_Conditionally"])
+        </TabList>
+
+        @if (AutoSelect.Mode == AutoSelectMode.Always)
+        {
+            <TextBase>@Resources["AutoSelect_Always_Description", Filter.Text]</TextBase>
+        }
+        else if (AutoSelect.Mode == AutoSelectMode.Never)
+        {
+            <TextBase>@Resources["AutoSelect_Never_Description", Filter.Text]</TextBase>
+        }
+        else if (AutoSelect.Mode == AutoSelectMode.Any)
+        {
+            <TextBase>@Resources["AutoSelect_Any_Description", Filter.Text]</TextBase>
+        }
+        else if (AutoSelect.Mode == AutoSelectMode.Conditionally)
+        {
+            <TextBase>@Resources["AutoSelect_Rules_Description", Filter.Text]</TextBase>
+            <div class="flex flex-col gap-2">
+                @foreach (var rule in AutoSelect.Rules)
+                {
+                    <div class="bg-stone-800 rounded-md px-2 py-1">
+                        @for (var i = 0; i < rule.Conditions.Count; i++)
+                        {
+                            var condition = rule.Conditions[i];
+                            <div class="flex flex-nowrap gap-2">
+                                @if (i == 0)
+                                {
+                                    <span class="text-neutral-400">When</span>
+                                }
+                                else
+                                {
+                                    <span class="text-neutral-400">And</span>
+                                }
+                                <div>@condition.Type</div>
+                                <FilterAutoSelectComparisonType Condition="condition"/>
+                                <FilterAutoSelectConditionValue Condition="condition"/>
+                            </div>
+                        }
+
+                        <div class="text-neutral-400 flex flex-nowrap gap-2">
+                            <span class="text-neutral-400">Then</span>
+                            <div>@rule.Checked</div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </ChildContent>
+    <FooterContent>
+        <div class="flex justify-end gap-2">
+            <ButtonPrimary OnClick="context.Hide">@UiResources["Close"]</ButtonPrimary>
+        </div>
+    </FooterContent>
+</Modal>
+
+@inject IStringLocalizer<TradeResources> Resources
+@inject IStringLocalizer<UiResources> UiResources
+@inject ISettingsService SettingsService
+
+@code {
+
+    [CascadingParameter]
+    public required Item Item { get; set; }
+
+    [Parameter]
+    public required TradeFilter Filter { get; set; }
+
+    private string ButtonClasses
+    {
+        get
+        {
+            if (Filter is ExpandableFilter)
+            {
+                return "-ml-6 invisible group-hover:visible";
+            }
+
+            return "invisible group-hover:visible";
+        }
+    }
+
+    private AutoSelectPreferences? AutoSelect
+    {
+        get
+        {
+            if (Filter.AutoSelect?.Mode == AutoSelectMode.Default)
+            {
+                return Filter.DefaultAutoSelect;
+            }
+
+            return Filter.AutoSelect ?? Filter.DefaultAutoSelect;
+        }
+    }
+
+    private AutoSelectMode Mode => Filter.AutoSelect?.Mode ?? AutoSelectMode.Default;
+
+    private RenderFragment ButtonContent(AutoSelectMode mode, string label) =>
+        @<TabItem OnClick="() => UpdateMode(mode)"
+                  Active="mode == Mode"
+                  Text="@label"/>;
+
+    private async Task UpdateMode(AutoSelectMode mode)
+    {
+        if (Filter.AutoSelect == null)
+        {
+            Filter.AutoSelect = new AutoSelectPreferences()
+            {
+                Mode = mode,
+            };
+        }
+        else
+        {
+            Filter.AutoSelect.Mode = mode;
+        }
+
+        await Save();
+        StateHasChanged();
+    }
+
+    private async Task Save()
+    {
+        if (string.IsNullOrEmpty(Filter.AutoSelectSettingKey)) return;
+
+        await SettingsService.Set(Filter.AutoSelectSettingKey, Filter.AutoSelect);
+    }
+
+}
